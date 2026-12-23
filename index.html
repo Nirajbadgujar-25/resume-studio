@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIRAJ BADGUJAR — Modern ATS Resume Studio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #059669;
+      --accent-hover: #047857;
+      --accent-soft: #ecfdf5;
+      --accent-text: #065f46;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+    }
+    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Dynamic 35-Second Home Hero Backgrounds (Smooth Crossfade) */
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    .hero-bg-layer.active {
+      opacity: 1;
+    }
+    .bg-mood-0 {
+      background:
+        radial-gradient(65% 60% at 15% 20%, rgba(16, 185, 129, 0.28), transparent 60%),
+        radial-gradient(55% 55% at 85% 25%, rgba(6, 182, 212, 0.24), transparent 60%),
+        linear-gradient(135deg, #06131a 0%, #0b242a 55%, #071921 100%);
+    }
+    .bg-mood-1 {
+      background:
+        radial-gradient(60% 60% at 20% 25%, rgba(99, 102, 241, 0.34), transparent 60%),
+        radial-gradient(55% 55% at 82% 75%, rgba(168, 85, 247, 0.28), transparent 60%),
+        linear-gradient(135deg, #0b0d1f 0%, #15193a 55%, #0e1026 100%);
+    }
+    .bg-mood-2 {
+      background:
+        radial-gradient(60% 55% at 18% 75%, rgba(245, 158, 11, 0.28), transparent 60%),
+        radial-gradient(55% 55% at 82% 20%, rgba(244, 63, 94, 0.25), transparent 60%),
+        linear-gradient(135deg, #1b0f14 0%, #2a161c 55%, #160c11 100%);
+    }
+    .bg-mood-3 {
+      background:
+        radial-gradient(60% 60% at 50% 10%, rgba(56, 189, 248, 0.3), transparent 60%),
+        radial-gradient(50% 50% at 80% 85%, rgba(20, 184, 166, 0.24), transparent 60%),
+        linear-gradient(135deg, #071526 0%, #0d253f 55%, #061829 100%);
+    }
+    .bg-mood-4 {
+      background:
+        radial-gradient(60% 55% at 25% 20%, rgba(52, 211, 153, 0.26), transparent 60%),
+        radial-gradient(55% 55% at 78% 78%, rgba(251, 191, 36, 0.2), transparent 60%),
+        linear-gradient(135deg, #0b1712 0%, #132920 55%, #0a1410 100%);
+    }
+
+    .subtle-grid {
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Transparent Adaptive Glass Header */
+    #mainHeader {
+      transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease, color 0.3s ease;
+    }
+    #mainHeader.header-hero-transparent {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    #mainHeader.header-hero-transparent .brand-title { color: #ffffff; }
+    #mainHeader.header-hero-transparent .brand-sub { color: rgba(226, 232, 240, 0.78); }
+    #mainHeader.header-hero-transparent #desktopNavPill {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    #mainHeader.header-hero-transparent #mobileMenuBtn {
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    #mainHeader.header-light-transparent {
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    #mainHeader.header-light-transparent .brand-title { color: #0f172a; }
+    #mainHeader.header-light-transparent .brand-sub { color: #64748b; }
+    #mainHeader.header-light-transparent #desktopNavPill {
+      background: rgba(241, 245, 249, 0.7);
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+
+    /* Page transition */
+    .page-view {
+      animation: pageFade 0.28s ease-out;
+    }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dropzone highlight */
+    .dropzone-active {
+      border-color: var(--accent) !important;
+      background-color: var(--accent-soft) !important;
+    }
+
+    /* Print styles — True Layout Scale (No Optical Zoom) */
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        height: auto !important;
+        overflow: visible !important;
+        zoom: 1 !important;
+        transform: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      #page-home, #page-about, #page-contact { display: none !important; }
+      #page-resume { display: block !important; padding: 0 !important; margin: 0 !important; }
+      #resumeStageContainer { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      #portfolioPreviewWrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        zoom: 1 !important;
+        transform: none !important;
+      }
+      #portfolioRenderTarget section,
+      #portfolioRenderTarget article {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      body.print-compact #portfolioRenderTarget {
+        font-size: 90% !important;
+        line-height: 1.35 !important;
+      }
+      body.print-compact #portfolioRenderTarget > div { padding: 14px !important; }
+      body.print-eco-ink #portfolioRenderTarget,
+      body.print-eco-ink #portfolioRenderTarget > div,
+      body.print-eco-ink #portfolioRenderTarget aside,
+      body.print-eco-ink #portfolioRenderTarget header,
+      body.print-eco-ink #portfolioRenderTarget section,
+      body.print-eco-ink #portfolioRenderTarget article {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      body.print-eco-ink #portfolioRenderTarget h1,
+      body.print-eco-ink #portfolioRenderTarget h2,
+      body.print-eco-ink #portfolioRenderTarget h3,
+      body.print-eco-ink #portfolioRenderTarget p,
+      body.print-eco-ink #portfolioRenderTarget span,
+      body.print-eco-ink #portfolioRenderTarget a {
+        color: #0f172a !important;
+      }
+    }
+  </style>
+  <style id="dynamicPrintStyle">@page { size: A4 portrait; margin: 12mm; }</style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- ==================== GLOBAL TRANSPARENT HEADER ==================== -->
+  <header id="mainHeader" class="no-print fixed top-0 inset-x-0 z-40 header-hero-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Clickable Logo -> Goes to Home -->
+      <button id="brandLogoBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow-sm transition group-hover:scale-105" style="background: linear-gradient(135deg, var(--accent), #0d9488);">
+          NB
+        </div>
+        <div>
+          <span class="brand-title block text-sm sm:text-base font-extrabold tracking-tight leading-none transition-colors">NIRAJ BADGUJAR</span>
+          <span class="brand-sub block text-[11px] font-medium mt-0.5 transition-colors">ATS Resume Studio</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav id="desktopNavPill" class="hidden md:flex items-center gap-1 p-1 rounded-full border transition-colors">
+        <button type="button" data-nav="home" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold transition">Home</button>
+        <button type="button" data-nav="resume" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold transition">Resume</button>
+        <button type="button" data-nav="about" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold transition">About</button>
+        <button type="button" data-nav="contact" class="nav-link px-4 py-1.5 rounded-full text-xs font-semibold transition">Contact</button>
+      </nav>
+
+      <!-- Right CTA + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button id="headerBuildBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-xs font-semibold shadow-sm hover:opacity-95 transition" style="background: var(--accent);">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Open Studio
+        </button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobileNavPanel" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1">
+      <button type="button" data-nav="home" class="mobile-nav-link w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Home</button>
+      <button type="button" data-nav="resume" class="mobile-nav-link w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Resume</button>
+      <button type="button" data-nav="about" class="mobile-nav-link w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">About</button>
+      <button type="button" data-nav="contact" class="mobile-nav-link w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Contact</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 flex flex-col">
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <section id="page-home" class="page-view flex-1 flex flex-col">
+      <!-- Full Modern Hero with 35-Second Auto-Switching Backgrounds -->
+      <div class="relative overflow-hidden text-white min-h-[600px] sm:min-h-[660px] pt-16 flex items-center">
+        <!-- 5 Crossfading Modern Backgrounds (Cycles every 35 seconds) -->
+        <div class="hero-bg-layer bg-mood-0 active" data-mood="0"></div>
+        <div class="hero-bg-layer bg-mood-1" data-mood="1"></div>
+        <div class="hero-bg-layer bg-mood-2" data-mood="2"></div>
+        <div class="hero-bg-layer bg-mood-3" data-mood="3"></div>
+        <div class="hero-bg-layer bg-mood-4" data-mood="4"></div>
+        <div class="absolute inset-0 subtle-grid pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs font-medium text-emerald-300 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            15 ATS-Friendly Templates • Instant PDF &amp; Portfolio
+          </div>
+
+          <!-- Resume Building Slogan -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] max-w-4xl mx-auto">
+            Your Career Deserves More Than a Plain Document.
+          </h1>
+          <p class="text-base sm:text-xl text-slate-200/90 mt-5 max-w-2xl mx-auto leading-relaxed font-normal">
+            Upload your resume once, switch across 15 recruiter-approved ATS &amp; portfolio layouts, customize extra tiles, and export crisp A4 or Legal PDFs in seconds.
+          </p>
+
+          <!-- Primary Hero CTAs -->
+          <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <button id="heroStartBtn" type="button" class="px-7 py-3.5 rounded-full text-white font-semibold text-sm shadow-lg hover:scale-[1.02] transition flex items-center gap-2" style="background: linear-gradient(135deg, #10b981, #0d9488);">
+              <span>Build My Resume</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button id="heroUploadBtn" type="button" class="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white font-semibold text-sm transition flex items-center gap-2">
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+              <span>Upload Existing Resume</span>
+            </button>
+          </div>
+
+          <!-- Unobtrusive 35s Background Mood Switcher Pill -->
+          <div class="mt-12 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/30 backdrop-blur-md border border-white/10 text-[11px] text-slate-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span>Theme: <strong id="bgMoodName" class="text-white">Emerald Aurora</strong> (auto-changes every 15s)</span>
+            <button id="nextBgMoodBtn" type="button" class="ml-1 px-2 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium transition">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean, Spacious 3-Column Feature Strip (Not Cluttered) -->
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 w-full">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <p class="text-xs font-bold uppercase tracking-widest" style="color: var(--accent);">Simple &amp; Reliable</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Everything you need, nothing you don't.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--accent-soft); color: var(--accent);">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">15 ATS-Verified Templates</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Switch between Classic LaTeX, Harvard, Corporate, HR Pro, and modern portfolio layouts with 100% machine-readable text.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--accent-soft); color: var(--accent);">
+              <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Editable Extra Tiles</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Add custom sections like Technical Skills, Certifications, Languages, or Achievements and edit them live with zero coding.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style="background: var(--accent-soft); color: var(--accent);">
+              <i data-lucide="file-down" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900">True A4 / Legal PDF Export</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">Save exact A4, Legal, Letter, or A5 layouts with true 100% scale (no optical zoom) plus Eco Ink-Saver print mode.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: RESUME STUDIO ==================== -->
+    <section id="page-resume" class="page-view hidden flex-1 flex flex-col pt-16">
+      <!-- Clean Compact Studio Control Strip -->
+      <div class="no-print bg-white border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-3">
+          <!-- Row 1: Primary Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="openUploadDrawerBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="upload-cloud" class="w-4 h-4 text-emerald-600"></i> Upload Resume
+              </button>
+              <button id="openEditDrawerBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-600"></i> Edit &amp; Extra Tiles
+              </button>
+              <button id="openStyleDrawerBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i data-lucide="palette" class="w-4 h-4 text-emerald-600"></i> Colors &amp; Sections
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="atsScoreBadge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ATS 100%
+              </span>
+              <button id="copyHtmlBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-medium flex items-center gap-1.5 transition">
+                <i data-lucide="code-2" class="w-3.5 h-3.5"></i> Copy HTML
+              </button>
+              <div class="flex items-center gap-1">
+                <button id="printBtn" type="button" class="px-3.5 py-2 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF
+                </button>
+                <span id="activePageSizeBadge" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200">A4</span>
+              </div>
+              <button id="downloadHtmlBtn" type="button" class="px-3.5 py-2 rounded-xl text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm hover:opacity-95 transition" style="background: var(--accent);">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Export HTML
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: 15 ATS Template Switcher -->
+          <div class="flex items-center gap-2 flex-wrap pt-1 border-t border-slate-100">
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-tpl-cat="all" class="tpl-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-white transition">All (15)</button>
+              <button type="button" data-tpl-cat="ats" class="tpl-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">ATS Single-Col (10)</button>
+              <button type="button" data-tpl-cat="portfolio" class="tpl-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Portfolio (5)</button>
+            </div>
+            <div id="templateSwitcher" class="flex-1 flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacious Centered Resume Paper Stage -->
+      <div id="resumeStageContainer" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-8">
+        <div id="portfolioPreviewWrapper" class="mx-auto w-full rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden bg-white min-h-[760px]">
+          <div id="portfolioRenderTarget"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: ABOUT ==================== -->
+    <section id="page-about" class="page-view hidden flex-1 max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-14 w-full space-y-12">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: var(--accent-soft); color: var(--accent-text);">About the Project</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Built for Speed, Clarity &amp; Zero ATS Rejections.</h1>
+        <p class="text-base text-slate-600 mt-4 leading-relaxed">
+          Created by <strong>Niraj Badgujar</strong>, this modern web studio solves a common job-seeker challenge: turning a single resume into multiple clean, recruiter-ready, ATS-compliant formats and shareable HTML portfolios — right inside your browser with complete privacy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 mb-2">Why ATS-Friendly Matters</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Over 75% of companies scan resumes through Applicant Tracking Systems before a recruiter reads them. Every single-column template here uses crisp semantic headings, linear reading order, and selectable text so your skills and achievements parse cleanly every time.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm">
+          <h2 class="text-lg font-bold text-slate-900 mb-3">Technology Stack</h2>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800">HTML5 Semantic</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800">Tailwind CSS</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800">Vanilla JavaScript</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800">PDF.js Parser</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800">Direct PDF Export</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-800">Eco Print Engine</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 text-white rounded-3xl p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold">Ready to build or update your resume?</h2>
+          <p class="text-sm text-slate-300 mt-1">Jump straight into the Resume Studio and try all 15 ATS templates.</p>
+        </div>
+        <button type="button" data-nav="resume" class="px-6 py-3 rounded-full text-white font-semibold text-sm shrink-0 transition hover:opacity-95" style="background: var(--accent);">
+          Go to Resume Studio →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT ==================== -->
+    <section id="page-contact" class="page-view hidden flex-1 max-w-5xl mx-auto px-4 sm:px-6 pt-28 pb-14 w-full">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3" style="background: var(--accent-soft); color: var(--accent-text);">Get in Touch</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Contact Niraj Badgujar</h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-2">Have a question, feedback, or collaboration idea? Drop a quick message below.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <!-- Contact Details Card -->
+        <div class="md:col-span-5 bg-slate-900 text-white rounded-2xl p-7 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <h2 class="text-lg font-bold">Direct Contact</h2>
+            <div class="flex items-start gap-3 text-sm text-slate-300">
+              <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span>Pune, Maharashtra, India</span>
+            </div>
+            <div class="flex items-start gap-3 text-sm text-slate-300">
+              <i data-lucide="mail" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <a href="mailto:neerajbadgujar90@gmail.com" class="hover:text-white hover:underline break-all">neerajbadgujar90@gmail.com</a>
+            </div>
+            <div class="flex items-start gap-3 text-sm text-slate-300">
+              <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+              <span>+91 92846 83687</span>
+            </div>
+          </div>
+          <div class="pt-5 border-t border-slate-800 text-xs text-slate-400">
+            HR Executive &amp; IT Recruiter • Web &amp; Resume Studio Creator
+          </div>
+        </div>
+
+        <!-- Interactive Message Form -->
+        <form id="contactForm" class="md:col-span-7 bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cName" class="block text-xs font-semibold text-slate-700 mb-1.5">Your Name</label>
+              <input id="cName" type="text" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <div>
+              <label for="cEmail" class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
+              <input id="cEmail" type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            </div>
+          </div>
+          <div>
+            <label for="cMessage" class="block text-xs font-semibold text-slate-700 mb-1.5">Message</label>
+            <textarea id="cMessage" rows="4" required placeholder="Write your message here..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 resize-y"></textarea>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl text-white text-sm font-semibold shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2" style="background: var(--accent);">
+            <i data-lucide="send" class="w-4 h-4"></i> Send Message
+          </button>
+          <div id="contactSuccessMsg" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium">
+            Thank you! Your message has been received. Niraj will get back to you soon.
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== GLOBAL FOOTER ==================== -->
+  <footer class="no-print bg-white border-t border-slate-200/80 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full" style="background: var(--accent);"></span>
+        <span>Developed by <strong class="text-slate-900">Niraj Badgujar</strong> • All Rights Reserved</span>
+      </div>
+      <div class="flex items-center gap-4 font-medium">
+        <button type="button" data-nav="home" class="hover:text-slate-900 transition">Home</button>
+        <button type="button" data-nav="resume" class="hover:text-slate-900 transition">Resume</button>
+        <button type="button" data-nav="about" class="hover:text-slate-900 transition">About</button>
+        <button type="button" data-nav="contact" class="hover:text-slate-900 transition">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER STUDIO DRAWER (UPLOAD / EDIT / STYLE) ==================== -->
+  <div id="studioDrawerBackdrop" class="no-print hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col overflow-hidden">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+        <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl">
+          <button data-stab="upload" type="button" class="stab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition">Upload</button>
+          <button data-stab="edit" type="button" class="stab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">Edit &amp; Tiles</button>
+          <button data-stab="style" type="button" class="stab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">Style</button>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-200/70 hover:text-slate-900 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+
+        <!-- TAB 1: UPLOAD -->
+        <div id="stab-upload" class="space-y-4">
+          <div id="dropzone" class="border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center hover:border-emerald-500 hover:bg-emerald-50/30 transition cursor-pointer">
+            <input id="resumeFileInput" type="file" accept=".pdf,.txt,.md,.json" class="hidden" />
+            <div class="w-12 h-12 rounded-2xl mx-auto mb-3 flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent);">
+              <i data-lucide="file-up" class="w-5 h-5"></i>
+            </div>
+            <p class="text-sm font-bold text-slate-800">Upload Your Resume</p>
+            <p class="text-xs text-slate-500 mt-1">Drag &amp; drop or click to browse (PDF, TXT, MD, JSON)</p>
+          </div>
+
+          <div id="parseStatusBox" class="hidden rounded-xl p-3 text-xs border border-emerald-200 bg-emerald-50 text-emerald-900"></div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="pasteResumeArea" class="text-xs font-semibold text-slate-700">Or Paste Resume Text</label>
+              <button id="clearPasteBtn" type="button" class="text-[11px] text-slate-400 hover:text-slate-700">Clear</button>
+            </div>
+            <textarea id="pasteResumeArea" rows="6" placeholder="Paste resume text here..." class="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-700 focus:outline-none focus:border-emerald-500 resize-y"></textarea>
+            <button id="parseTextBtn" type="button" class="w-full py-2.5 rounded-xl text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition" style="background: var(--accent);">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Parse &amp; Update Resume
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <p class="text-xs font-semibold text-slate-600">Quick Load Profiles</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="loadSampleDevBtn" type="button" class="p-2.5 rounded-xl border border-emerald-200 bg-emerald-50/50 hover:border-emerald-400 text-left transition">
+                <div class="text-xs font-bold text-slate-900">Niraj Badgujar</div>
+                <div class="text-[11px] text-emerald-700">HR Executive (My CV)</div>
+              </button>
+              <button id="loadSampleDesignBtn" type="button" class="p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition">
+                <div class="text-xs font-semibold text-slate-800">UI/UX Designer</div>
+                <div class="text-[11px] text-slate-500">Sample Profile</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <p class="text-xs font-semibold text-slate-600">Optional Profile Photo</p>
+            <div class="flex items-center gap-2">
+              <input id="photoInput" type="file" accept="image/*" class="hidden" />
+              <button id="uploadPhotoBtn" type="button" class="flex-1 py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Upload Photo
+              </button>
+              <button id="removePhotoBtn" type="button" class="hidden py-2 px-3 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-medium transition">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: EDIT DATA & EXTRA TILES -->
+        <div id="stab-edit" class="hidden space-y-4">
+          <div class="space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Basic Info</h3>
+            <input id="inpName" type="text" placeholder="Full Name" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            <input id="inpRole" type="text" placeholder="Job Title / Headline" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inpEmail" type="email" placeholder="Email" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+              <input id="inpPhone" type="text" placeholder="Phone" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <input id="inpLocation" type="text" placeholder="Location" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inpGithub" type="text" placeholder="GitHub URL" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+              <input id="inpLinkedin" type="text" placeholder="LinkedIn URL" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+            </div>
+            <textarea id="inpSummary" rows="3" placeholder="Professional Summary..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 resize-y"></textarea>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Skills</h3>
+            <div class="flex gap-1.5">
+              <input id="inpNewSkill" type="text" placeholder="Add a skill..." class="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500" />
+              <button id="addSkillBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-white text-xs font-semibold" style="background: var(--accent);">Add</button>
+            </div>
+            <div id="skillsEditorList" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Experience</h3>
+              <button id="addExpBtn" type="button" class="text-xs font-semibold hover:underline" style="color: var(--accent);">+ Add Role</button>
+            </div>
+            <div id="expEditorList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Projects</h3>
+              <button id="addProjBtn" type="button" class="text-xs font-semibold hover:underline" style="color: var(--accent);">+ Add Project</button>
+            </div>
+            <div id="projEditorList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-slate-100">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Education</h3>
+              <button id="addEduBtn" type="button" class="text-xs font-semibold hover:underline" style="color: var(--accent);">+ Add Degree</button>
+            </div>
+            <div id="eduEditorList" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Extra Tiles & Custom Features -->
+          <div class="space-y-2.5 pt-4 border-t border-slate-200">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700">Extra Tiles &amp; Features</h3>
+                <p class="text-[11px] text-slate-400">Add &amp; edit custom tiles anytime</p>
+              </div>
+              <button id="addTileBtn" type="button" class="px-2.5 py-1 rounded-lg text-white text-[11px] font-semibold" style="background: var(--accent);">+ Add Tile</button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-quick-tile="cert" class="quick-tile-btn px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-medium text-slate-600 hover:bg-slate-50">+ Certification</button>
+              <button type="button" data-quick-tile="stat" class="quick-tile-btn px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-medium text-slate-600 hover:bg-slate-50">+ Stat</button>
+              <button type="button" data-quick-tile="lang" class="quick-tile-btn px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-medium text-slate-600 hover:bg-slate-50">+ Languages</button>
+              <button type="button" data-quick-tile="award" class="quick-tile-btn px-2 py-1 rounded-lg border border-slate-200 text-[11px] font-medium text-slate-600 hover:bg-slate-50">+ Award</button>
+            </div>
+            <div id="customTilesEditorList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- TAB 3: STYLE -->
+        <div id="stab-style" class="hidden space-y-5">
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Accent Theme Color</h3>
+            <div id="colorPaletteGrid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Visible Sections</h3>
+            <div id="sectionToggles" class="space-y-2"></div>
+          </div>
+          <div class="pt-3 border-t border-slate-100">
+            <button id="exportJsonBtn" type="button" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="file-json" class="w-4 h-4"></i> Export Resume Data (.json)
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRINT & PAGE LAYOUT MODAL ==================== -->
+  <div id="printLayoutModal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white" style="background: var(--accent);">
+            <i data-lucide="file-sliders" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-900">Print &amp; Page Layout Settings</h2>
+            <p class="text-[11px] text-slate-500">Set in page at 100% scale — no optical zoom</p>
+          </div>
+        </div>
+        <button id="closePrintModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
+        <div class="rounded-xl bg-slate-100/90 border border-slate-200 p-4 flex items-center justify-between gap-4">
+          <div class="flex items-center justify-center w-24 h-24 shrink-0">
+            <div id="pagePreviewBox" class="bg-white border-2 border-emerald-600 rounded shadow-sm flex flex-col items-center justify-center text-[10px] font-bold text-emerald-700 transition-all duration-200" style="width: 58px; height: 82px;">
+              <span id="pagePreviewLabel">A4</span>
+              <span id="pagePreviewOrient" class="text-[8px] font-normal text-slate-400">Portrait</span>
+            </div>
+          </div>
+          <div class="flex-1 space-y-1 text-xs">
+            <div class="font-bold text-slate-800" id="pageSpecTitle">A4 • Portrait (210 × 297 mm)</div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">Locks native CSS <code class="px-1 py-0.5 rounded bg-slate-200/70 text-slate-700">@page</code> size and fits cleanly to page width without browser optical zoom.</p>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-400">Page Size</label>
+          <div id="pageSizeOptions" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <button type="button" data-psize="A4" class="psize-btn p-2.5 rounded-xl border text-left transition"><div class="text-xs font-bold">A4</div><div class="text-[10px] opacity-75">210 × 297 mm</div></button>
+            <button type="button" data-psize="Legal" class="psize-btn p-2.5 rounded-xl border text-left transition"><div class="text-xs font-bold">Legal</div><div class="text-[10px] opacity-75">8.5 × 14 in</div></button>
+            <button type="button" data-psize="Letter" class="psize-btn p-2.5 rounded-xl border text-left transition"><div class="text-xs font-bold">Letter</div><div class="text-[10px] opacity-75">8.5 × 11 in</div></button>
+            <button type="button" data-psize="A5" class="psize-btn p-2.5 rounded-xl border text-left transition"><div class="text-xs font-bold">A5</div><div class="text-[10px] opacity-75">148 × 210 mm</div></button>
+            <button type="button" data-psize="Tabloid" class="psize-btn p-2.5 rounded-xl border text-left transition"><div class="text-xs font-bold">Tabloid</div><div class="text-[10px] opacity-75">11 × 17 in</div></button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label for="selPrintOrient" class="text-xs font-bold uppercase tracking-wider text-slate-400">Orientation</label>
+            <select id="selPrintOrient" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+              <option value="portrait">Portrait (Vertical)</option>
+              <option value="landscape">Landscape (Horizontal)</option>
+            </select>
+          </div>
+          <div class="space-y-1.5">
+            <label for="selPrintMargin" class="text-xs font-bold uppercase tracking-wider text-slate-400">Page Margins</label>
+            <select id="selPrintMargin" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+              <option value="0mm">None (0 mm)</option>
+              <option value="8mm">Narrow (8 mm)</option>
+              <option value="12mm">Normal (12 mm)</option>
+              <option value="18mm">Wide (18 mm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+            <input id="chkFitCompact" type="checkbox" class="mt-0.5 w-4 h-4 accent-emerald-600 rounded" />
+            <div>
+              <div class="text-xs font-semibold text-slate-800">Compact Page Fit (No Optical Zoom)</div>
+              <div class="text-[11px] text-slate-500">Cleanly tightens spacing to fit more per page at 100% sharp text scale.</div>
+            </div>
+          </label>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 cursor-pointer">
+            <input id="chkEcoInk" type="checkbox" class="mt-0.5 w-4 h-4 accent-emerald-600 rounded" />
+            <div>
+              <div class="text-xs font-semibold text-emerald-900">Eco Ink-Saver Print Mode</div>
+              <div class="text-[11px] text-emerald-700/80">Removes heavy dark backgrounds when printing to save ink and paper.</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50/80 flex flex-wrap items-center justify-between gap-2">
+        <button id="saveLayoutOnlyBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 text-xs font-semibold flex items-center gap-1.5 transition">
+          <i data-lucide="save" class="w-3.5 h-3.5"></i> Save Layout
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="downloadPdfDirectBtn" type="button" class="px-3.5 py-2 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Download PDF
+          </button>
+          <button id="confirmPrintBtn" type="button" class="px-4 py-2 rounded-xl text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm hover:opacity-95 transition" style="background: var(--accent);">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i> Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // ==================== CONSTANTS ====================
+    const BG_MOODS = [
+      'Emerald Aurora',
+      'Midnight Indigo',
+      'Warm Sunset Glass',
+      'Nordic Ocean',
+      'Eco Forest Gold'
+    ];
+    let currentMoodIdx = 0;
+    let bgMoodTimer = null;
+
+    const ACCENT_PRESETS = [
+      { id: 'emerald', name: 'Emerald', hex: '#059669', hover: '#047857', soft: '#ecfdf5', text: '#065f46' },
+      { id: 'indigo', name: 'Indigo', hex: '#4f46e5', hover: '#4338ca', soft: '#eef2ff', text: '#3730a3' },
+      { id: 'cyan', name: 'Cyan', hex: '#0891b2', hover: '#0e7490', soft: '#ecfeff', text: '#155e75' },
+      { id: 'rose', name: 'Rose', hex: '#e11d48', hover: '#be123c', soft: '#fff1f2', text: '#9f1239' },
+      { id: 'amber', name: 'Amber', hex: '#d97706', hover: '#b45309', soft: '#fffbeb', text: '#92400e' },
+      { id: 'violet', name: 'Violet', hex: '#7c3aed', hover: '#6d28d9', soft: '#f5f3ff', text: '#5b21b6' }
+    ];
+
+    const PAGE_SIZES = {
+      A4: { label: 'A4', dims: '210 × 297 mm', css: 'A4', w: 58, h: 82 },
+      Legal: { label: 'Legal', dims: '8.5 × 14 in', css: 'legal', w: 54, h: 88 },
+      Letter: { label: 'Letter', dims: '8.5 × 11 in', css: 'letter', w: 62, h: 80 },
+      A5: { label: 'A5', dims: '148 × 210 mm', css: 'A5', w: 52, h: 74 },
+      Tabloid: { label: 'Tabloid', dims: '11 × 17 in', css: '11in 17in', w: 56, h: 86 }
+    };
+
+    const TEMPLATES = [
+      { id: 'latex-ats', name: 'Classic LaTeX', cat: 'ats', ats: 'ATS 100% • Exact Match', icon: 'file-text' },
+      { id: 'harvard-ats', name: 'Harvard ATS', cat: 'ats', ats: 'ATS 100% • Academic', icon: 'award' },
+      { id: 'corporate-ats', name: 'Corporate Clean', cat: 'ats', ats: 'ATS 100% • Corporate', icon: 'building-2' },
+      { id: 'hr-ats', name: 'HR & Talent Pro', cat: 'ats', ats: 'ATS 100% • HR Focus', icon: 'users' },
+      { id: 'tech-ats', name: 'Tech & IT ATS', cat: 'ats', ats: 'ATS 100% • Technical', icon: 'cpu' },
+      { id: 'minimal-ats', name: 'Ultra Minimal', cat: 'ats', ats: 'ATS 100% • Clean', icon: 'minus' },
+      { id: 'executive-ats', name: 'Executive Banner', cat: 'ats', ats: 'ATS 99% • Leadership', icon: 'shield' },
+      { id: 'compact-ats', name: 'One-Page Compact', cat: 'ats', ats: 'ATS 100% • Dense Fit', icon: 'minimize-2' },
+      { id: 'nordic-ats', name: 'Nordic Crisp', cat: 'ats', ats: 'ATS 100% • Modern', icon: 'snowflake' },
+      { id: 'swiss-ats', name: 'Swiss Grid', cat: 'ats', ats: 'ATS 99% • Structured', icon: 'grid-2x2' },
+      { id: 'modern', name: 'Modern Bento', cat: 'portfolio', ats: 'ATS Ready • Portfolio', icon: 'layout-grid' },
+      { id: 'developer', name: 'Dark Dev', cat: 'portfolio', ats: 'ATS Print • Portfolio', icon: 'terminal' },
+      { id: 'editorial', name: 'Editorial', cat: 'portfolio', ats: 'ATS Ready • Magazine', icon: 'book-open' },
+      { id: 'executive', name: 'Executive 2-Col', cat: 'portfolio', ats: 'ATS Ready • Two-Col', icon: 'briefcase' },
+      { id: 'vibrant', name: 'Vibrant Glass', cat: 'portfolio', ats: 'ATS Ready • Showcase', icon: 'sparkles' }
+    ];
+
+    const SAMPLE_RESUMES = {
+      dev: {
+        name: 'Niraj Badgujar',
+        role: 'HR Executive & IT Recruiter',
+        email: 'neerajbadgujar90@gmail.com',
+        phone: '+91 92846 83687',
+        location: 'Pune, MH',
+        github: '',
+        linkedin: '',
+        summary: 'Dedicated and results-oriented HR Recruiter with 2+ years of experience in Talent Acquisition, End-to-End IT Recruitment, Payroll Processing, and HR Operations. Skilled in sourcing candidates through LinkedIn Recruiter, Naukri, Indeed, referrals, and other recruitment channels. Experienced in resume screening, conducting HR interviews, interview scheduling, stakeholder coordination, salary negotiation, offer management, onboarding, and maintaining a seamless candidate experience throughout the hiring lifecycle. Proficient in payroll processing, attendance and leave management, employee documentation, HRMS updates, and ensuring compliance with organizational policies and statutory requirements. Strong interpersonal, communication, and organizational skills with a proven ability to manage multiple HR functions efficiently while meeting recruitment targets and supporting overall business objectives.',
+        skills: [
+          'End-to-End Recruitment', 'Talent Acquisition', 'Candidate Sourcing', 'Resume Screening',
+          'HR Interviewing', 'Technical Recruitment', 'Non-Technical Recruitment', 'Interview Coordination',
+          'Job Posting & Advertisement', 'LinkedIn Recruiter', 'Naukri Recruiter', 'Indeed Recruitment',
+          'Boolean Search', 'Candidate Relationship Management', 'Talent Pipeline Management',
+          'Stakeholder Management', 'Salary Negotiation', 'Offer Rollout & Offer Management',
+          'Employee Onboarding', 'HR Documentation', 'HR Operations'
+        ],
+        experience: [
+          {
+            role: 'HR Executive',
+            company: 'Red Pixel Web and Graphics Solution',
+            period: 'Aug 2023 – Sept 2026',
+            details: '1. Managed End-to-End IT Recruitment and Talent Acquisition — Handled the complete recruitment lifecycle, including job requirement analysis, job posting, candidate sourcing, resume screening, HR interviews, interview coordination, salary negotiation, offer rollout, and onboarding while ensuring timely closure of open positions.\n2. Talent Sourcing and Stakeholder Management — Collaborated with hiring managers to understand workforce requirements and sourced quality candidates through LinkedIn Recruiter, Naukri, Indeed, employee referrals, and social media platforms, maintaining a strong talent pipeline for current and future hiring needs.\n3. Payroll Processing and HR Operations — Processed monthly payroll with accuracy by managing attendance, leave records, overtime, employee data, and payroll inputs while ensuring compliance with company policies and maintaining confidential employee information.\n4. Employee Lifecycle Management — Managed employee onboarding, document verification, induction, HR documentation, HRMS updates, and exit formalities, ensuring a smooth employee experience throughout the entire employment lifecycle.\n5. Recruitment Reporting and Compliance — Prepared recruitment MIS reports, maintained candidate and employee databases, monitored hiring metrics and turnaround time (TAT), and ensured compliance with organizational policies and standard HR practices.'
+          }
+        ],
+        projects: [],
+        education: [
+          { degree: "Bachelor's in Computer Application", school: 'Moolji Jaitha College', period: '2019 – 2022', details: 'CGPA: 9.17' },
+          { degree: 'HSC', school: 'Moolji Jaitha College', period: '2016 – 2017', details: 'Second Class' },
+          { degree: 'SSC', school: 'R. R. Vidyalaya Jalgaon', period: '2014 – 2015', details: 'Second Class' }
+        ],
+        customTiles: [
+          {
+            title: 'Technical Skills',
+            badge: 'IT & DevOps Stack',
+            style: 'pills',
+            content: 'PHP, ASP, JS, MySQL, Angular (Basics), MongoDB, Oracle, jQuery, Node.js, React JS (Basics), GitHub, HTML, CSS, Adobe Photoshop, AWS, VPC, EC2, CloudWatch, IAM, RDS, S3, GitLab, Bucket, DevOps, Ansible, Docker, CI/CD, Jenkins Pipeline, Kubernetes, Terraform'
+          }
+        ]
+      },
+      design: {
+        name: 'Meera Deshmukh',
+        role: 'Product & UI/UX Designer',
+        email: 'meera.design@example.com',
+        phone: '+91 97654 32109',
+        location: 'Mumbai, India',
+        github: 'https://dribbble.com/meera-ui',
+        linkedin: 'https://linkedin.com/in/meera-deshmukh',
+        summary: 'Human-centered UI/UX Designer crafting intuitive mobile apps, design systems, and high-converting web experiences.',
+        skills: ['Figma', 'Design Systems', 'Wireframing', 'Prototyping', 'User Research', 'HTML & CSS', 'Accessibility'],
+        experience: [
+          { role: 'UI/UX Designer', company: 'FinEdge Digital', period: '2024 – Present', details: 'Redesigned onboarding flows for 150K+ active users, boosting completion rate by 28%.' }
+        ],
+        projects: [
+          { title: 'Aura Design System', tech: 'Figma Tokens, CSS Variables', description: 'Accessible 60+ component UI kit with light/dark modes.' }
+        ],
+        education: [
+          { degree: 'B.Des in Interaction Design', school: 'MIT Institute of Design', period: '2018 – 2022', details: 'Distinction' }
+        ],
+        customTiles: [
+          { title: 'Impact Metric', badge: '+28% Conversion', style: 'stat', content: 'Improved onboarding completion across 150K+ users.' }
+        ]
+      }
+    };
+
+    // ==================== STATE ====================
+    let state = {
+      currentPage: 'home',
+      template: 'latex-ats',
+      templateCat: 'all',
+      accentId: 'emerald',
+      photoDataUrl: '',
+      printLayout: { size: 'A4', orientation: 'portrait', margin: '12mm', compact: false, ecoInk: false },
+      sections: { summary: true, skills: true, experience: true, projects: true, education: true, customTiles: true },
+      data: JSON.parse(JSON.stringify(SAMPLE_RESUMES.dev))
+    };
+
+    try {
+      const saved = localStorage.getItem('niraj_resume_studio_v4');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.data && parsed.data.name) {
+          state = {
+            ...state,
+            ...parsed,
+            printLayout: { ...state.printLayout, ...(parsed.printLayout || {}) },
+            sections: { ...state.sections, ...(parsed.sections || {}) },
+            data: { ...state.data, ...parsed.data, customTiles: Array.isArray(parsed.data.customTiles) ? parsed.data.customTiles : state.data.customTiles }
+          };
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem('niraj_resume_studio_v4', JSON.stringify(state)); } catch (e) {}
+    }
+
+    // ==================== NAVIGATION & 35s BG CYCLE ====================
+    function navigateTo(pageName) {
+      const valid = ['home', 'resume', 'about', 'contact'];
+      const target = valid.includes(pageName) ? pageName : 'home';
+      state.currentPage = target;
+
+      valid.forEach(p => {
+        const el = document.getElementById('page-' + p);
+        if (el) el.classList.toggle('hidden', p !== target);
+      });
+
+      updateHeaderTransparency();
+      document.getElementById('mobileNavPanel').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (target === 'resume') {
+        renderTemplateSwitcher();
+        renderPortfolio();
+      }
+    }
+
+    function updateHeaderTransparency() {
+      const header = document.getElementById('mainHeader');
+      if (!header) return;
+      const onHomeHero = state.currentPage === 'home' && window.scrollY < 460;
+      header.classList.toggle('header-hero-transparent', onHomeHero);
+      header.classList.toggle('header-light-transparent', !onHomeHero);
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === state.currentPage;
+        if (onHomeHero) {
+          btn.className = active
+            ? 'nav-link px-4 py-1.5 rounded-full text-xs font-semibold bg-white/20 text-white backdrop-blur-sm transition'
+            : 'nav-link px-4 py-1.5 rounded-full text-xs font-medium text-white/80 hover:text-white transition';
+        } else {
+          btn.className = active
+            ? 'nav-link px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-900 shadow-xs transition'
+            : 'nav-link px-4 py-1.5 rounded-full text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+        }
+      });
+    }
+    window.addEventListener('scroll', updateHeaderTransparency, { passive: true });
+
+    function setHeroMood(idx) {
+      currentMoodIdx = idx % BG_MOODS.length;
+      document.querySelectorAll('.hero-bg-layer').forEach(layer => {
+        layer.classList.toggle('active', Number(layer.dataset.mood) === currentMoodIdx);
+      });
+      const label = document.getElementById('bgMoodName');
+      if (label) label.textContent = BG_MOODS[currentMoodIdx];
+    }
+
+    function startBackgroundCycle() {
+      if (bgMoodTimer) clearInterval(bgMoodTimer);
+      bgMoodTimer = setInterval(() => {
+        setHeroMood(currentMoodIdx + 1);
+      }, 15000); // 15 seconds exact interval
+    }
+
+    // ==================== HELPERS ====================
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function getInitials(name) {
+      const p = (name || 'N').trim().split(/\s+/).filter(Boolean);
+      return p.length <= 1 ? (p[0] || 'N').slice(0, 2).toUpperCase() : (p[0][0] + p[p.length - 1][0]).toUpperCase();
+    }
+    function getAccent() {
+      return ACCENT_PRESETS.find(c => c.id === state.accentId) || ACCENT_PRESETS[0];
+    }
+    function applyAccentCssVars() {
+      const acc = getAccent();
+      document.documentElement.style.setProperty('--accent', acc.hex);
+      document.documentElement.style.setProperty('--accent-hover', acc.hover);
+      document.documentElement.style.setProperty('--accent-soft', acc.soft);
+      document.documentElement.style.setProperty('--accent-text', acc.text);
+    }
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
+      toast.className = `${bg} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium pointer-events-auto transition-all duration-300 translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // ==================== RESUME PARSER ====================
+    function parseResumeText(rawText) {
+      const cleanText = rawText.replace(/\r/g, '\n').replace(/\t/g, '  ');
+      const lines = cleanText.split('\n').map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return null;
+
+      const result = { name: '', role: '', email: '', phone: '', location: '', github: '', linkedin: '', summary: '', skills: [], experience: [], projects: [], education: [], customTiles: [] };
+      const emailM = cleanText.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+      if (emailM) result.email = emailM[0];
+      const phoneM = cleanText.match(/(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}/);
+      if (phoneM && phoneM[0].replace(/\D/g, '').length >= 10) result.phone = phoneM[0].trim();
+      const ghM = cleanText.match(/(?:https?:\/\/)?(?:www\.)?github\.com\/[a-zA-Z0-9_-]+/i);
+      if (ghM) result.github = ghM[0].startsWith('http') ? ghM[0] : 'https://' + ghM[0];
+      const liM = cleanText.match(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/in\/[a-zA-Z0-9_-]+/i);
+      if (liM) result.linkedin = liM[0].startsWith('http') ? liM[0] : 'https://' + liM[0];
+
+      const secPats = {
+        summary: /^(?:summary|about(?:\s+me)?|profile|objective|professional\s+summary)\b[:\-]?$/i,
+        skills: /^(?:skills|core\s+competencies|hr\s+skills)\b[:\-]?$/i,
+        techSkills: /^(?:technical\s+skills|technologies|tech\s+stack|tools)\b[:\-]?$/i,
+        experience: /^(?:experience|work\s+experience|employment|work\s+history|professional\s+experience)\b[:\-]?$/i,
+        projects: /^(?:projects|personal\s+projects|key\s+projects)\b[:\-]?$/i,
+        education: /^(?:education|academic\s+background|qualifications?)\b[:\-]?$/i
+      };
+      const buckets = { header: [], summary: [], skills: [], techSkills: [], experience: [], projects: [], education: [] };
+      let curSec = 'header';
+      for (const line of lines) {
+        const norm = line.replace(/^[#*\-•\s]+/, '').replace(/[:\s]+$/, '').trim();
+        let matched = false;
+        for (const [k, rx] of Object.entries(secPats)) {
+          if (rx.test(norm)) { curSec = k; matched = true; break; }
+        }
+        if (!matched) buckets[curSec].push(line);
+      }
+
+      const hClean = buckets.header.filter(l => (!result.email || !l.includes(result.email)) && (!result.phone || !l.includes(result.phone)) && !/github\.com|linkedin\.com|http/i.test(l));
+      if (hClean[0]) result.name = hClean[0];
+      if (hClean[1]) result.role = hClean[1];
+      if (buckets.summary.length) result.summary = buckets.summary.join(' ');
+      if (buckets.skills.length) {
+        result.skills = [...new Set(buckets.skills.join(', ').split(/[,|•·]+/).map(s => s.trim()).filter(s => s && s.length < 40))].slice(0, 26);
+      }
+      if (buckets.techSkills.length) {
+        result.customTiles.push({ title: 'Technical Skills', badge: 'Tech Stack', style: 'pills', content: buckets.techSkills.join(', ') });
+      }
+      if (buckets.experience.length) {
+        result.experience.push({ role: buckets.experience[0], company: '', period: '', details: buckets.experience.slice(1).join('\n') });
+      }
+      if (buckets.projects.length) {
+        result.projects.push({ title: buckets.projects[0], tech: '', description: buckets.projects.slice(1).join(' ') });
+      }
+      if (buckets.education.length) {
+        buckets.education.slice(0, 4).forEach(line => result.education.push({ degree: line, school: '', period: '', details: '' }));
+      }
+      if (!result.name) result.name = 'Your Name';
+      if (!result.role) result.role = 'Professional';
+      return result;
+    }
+
+    async function extractTextFromPdf(file) {
+      if (!window.pdfjsLib) throw new Error('PDF parser unavailable. Try pasting text.');
+      const buf = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      let full = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        let lastY = null, pt = '';
+        for (const item of content.items) {
+          const y = item.transform ? Math.round(item.transform[5]) : null;
+          if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) pt += '\n';
+          else if (pt && !pt.endsWith(' ') && !pt.endsWith('\n')) pt += ' ';
+          pt += item.str;
+          lastY = y;
+        }
+        full += pt + '\n';
+      }
+      return full;
+    }
+
+    async function handleFileUpload(file) {
+      if (!file) return;
+      const ext = file.name.split('.').pop().toLowerCase();
+      try {
+        let parsed = null;
+        if (ext === 'json') {
+          parsed = JSON.parse(await file.text());
+        } else if (ext === 'pdf') {
+          showToast('Reading PDF resume...', 'info');
+          const txt = await extractTextFromPdf(file);
+          document.getElementById('pasteResumeArea').value = txt.trim();
+          parsed = parseResumeText(txt);
+        } else {
+          const txt = await file.text();
+          document.getElementById('pasteResumeArea').value = txt.trim();
+          parsed = parseResumeText(txt);
+        }
+        if (!parsed) return showToast('Could not parse file.', 'error');
+        state.data = { ...state.data, ...parsed, customTiles: Array.isArray(parsed.customTiles) ? parsed.customTiles : [] };
+        saveState();
+        syncEditorFromState();
+        renderPortfolio();
+        const box = document.getElementById('parseStatusBox');
+        box.classList.remove('hidden');
+        box.textContent = `Parsed ${file.name} successfully! All 15 ATS templates updated.`;
+        showToast('Resume uploaded & applied to all 15 templates!', 'success');
+      } catch (err) {
+        showToast(err.message || 'Upload failed.', 'error');
+      }
+    }
+
+    // ==================== 15 ATS & PORTFOLIO TEMPLATES ====================
+    function renderAvatar(sizeClass, extraClass = '') {
+      if (state.photoDataUrl) return `<img src="${state.photoDataUrl}" alt="${esc(state.data.name)}" class="${sizeClass} rounded-full object-cover ${extraClass}" />`;
+      return `<div class="${sizeClass} rounded-full flex items-center justify-center font-bold text-white shrink-0 ${extraClass}" style="background:${getAccent().hex};">${esc(getInitials(state.data.name))}</div>`;
+    }
+
+    function atsContactLine(d, sep = '|') {
+      const parts = [];
+      if (d.location) parts.push(`<span>${esc(d.location)}</span>`);
+      if (d.email) parts.push(`<a href="mailto:${esc(d.email)}" class="hover:underline">${esc(d.email)}</a>`);
+      if (d.phone) parts.push(`<span>${esc(d.phone)}</span>`);
+      if (d.linkedin) parts.push(`<a href="${esc(d.linkedin)}" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn</a>`);
+      if (d.github) parts.push(`<a href="${esc(d.github)}" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>`);
+      return parts.join(`<span class="mx-1.5 opacity-50">${sep}</span>`);
+    }
+
+    function renderAtsExperienceLines(details) {
+      const lines = (details || '').split(/\n+/).map(l => l.trim()).filter(Boolean);
+      if (lines.length <= 1) return `<p class="text-[13px] text-slate-700 mt-1.5 leading-relaxed">${esc(details)}</p>`;
+      return `<ul class="mt-2 space-y-1.5 text-[13px] text-slate-700 leading-relaxed">${lines.map(l => `<li class="pl-3 relative before:content-['–'] before:absolute before:left-0 before:text-slate-500">${esc(l)}</li>`).join('')}</ul>`;
+    }
+
+    function renderAtsCustomTiles(d, acc, h2Class, h2Style = '') {
+      const tiles = Array.isArray(d.customTiles) ? d.customTiles : [];
+      if (!state.sections.customTiles || tiles.length === 0) return '';
+      return tiles.map(t => {
+        let body = '';
+        if (t.style === 'pills') {
+          const items = (t.content || '').split(/[,•|\n]+/).map(x => x.trim()).filter(Boolean);
+          body = `<p class="text-[13px] text-slate-700 leading-relaxed">${items.map(x => esc(x)).join(', ')}.</p>`;
+        } else if (t.style === 'stat') {
+          body = `<p class="text-[13px] text-slate-700 leading-relaxed"><strong>${esc(t.badge)}</strong> — ${esc(t.content)}</p>`;
+        } else {
+          body = `<p class="text-[13px] text-slate-700 leading-relaxed whitespace-pre-line">${esc(t.content)}</p>`;
+        }
+        return `<section class="mt-5"><h2 class="${h2Class}" style="${h2Style}">${esc(t.title)}</h2>${body}</section>`;
+      }).join('');
+    }
+
+    function renderCustomTilesPortfolio(d, acc, isDark = false) {
+      const tiles = Array.isArray(d.customTiles) ? d.customTiles : [];
+      if (!state.sections.customTiles || tiles.length === 0) return '';
+      return `
+      <section class="mt-6 space-y-3">
+        <h2 class="text-xs font-bold uppercase tracking-widest ${isDark ? 'text-emerald-400 font-mono-code' : 'text-slate-400'}">Highlights &amp; Extra Tiles</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${tiles.map(t => {
+            let body = '';
+            if (t.style === 'pills') {
+              const items = (t.content || '').split(/[,•|\n]+/).map(x => x.trim()).filter(Boolean);
+              body = `<div class="flex flex-wrap gap-1.5 mt-2.5">${items.map(i => isDark
+                ? `<span class="font-mono-code text-[11px] px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-200">${esc(i)}</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium" style="background:${acc.soft};color:${acc.text};">${esc(i)}</span>`).join('')}</div>`;
+            } else if (t.style === 'stat') {
+              body = `<div class="text-2xl font-extrabold mt-1" style="color:${acc.hex};">${esc(t.badge)}</div><p class="text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'} mt-1">${esc(t.content)}</p>`;
+            } else {
+              body = `<p class="text-sm ${isDark ? 'text-slate-400' : 'text-slate-600'} mt-2 leading-relaxed whitespace-pre-line">${esc(t.content)}</p>`;
+            }
+            return `<article class="${isDark ? 'rounded-2xl border border-slate-800 bg-[#111827] p-5' : 'bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm'}">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}">${esc(t.title)}</h3>
+                ${t.badge && t.style !== 'stat' ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background:${isDark ? '#1e293b' : acc.soft};color:${isDark ? acc.hex : acc.text};">${esc(t.badge)}</span>` : ''}
+              </div>
+              ${body}
+            </article>`;
+          }).join('')}
+        </div>
+      </section>`;
+    }
+
+    function templateLatexAts(d, acc, sec) {
+      const h2 = 'font-editorial text-[14px] uppercase tracking-[0.14em] text-slate-900 border-b border-slate-800 pb-1 mb-2.5';
+      return `
+      <div class="bg-white text-slate-900 min-h-full p-7 sm:p-11">
+        <div class="max-w-3xl mx-auto">
+          <header class="text-center pb-4 mb-5">
+            <h1 class="font-editorial text-3xl sm:text-4xl font-normal text-slate-950">${esc(d.name)}</h1>
+            ${d.role ? `<p class="text-xs sm:text-sm text-slate-600 mt-1 font-medium">${esc(d.role)}</p>` : ''}
+            <div class="text-xs text-slate-700 mt-2 flex flex-wrap items-center justify-center gap-y-1">${atsContactLine(d)}</div>
+          </header>
+          ${sec.summary && d.summary ? `<section class="mt-4"><h2 class="${h2}">Summary</h2><p class="text-[13px] text-slate-800 leading-relaxed text-justify">${esc(d.summary)}</p></section>` : ''}
+          ${sec.experience && d.experience.length ? `<section class="mt-5"><h2 class="${h2}">Work Experience</h2><div class="space-y-4">${d.experience.map(e => `<div><div class="flex flex-wrap justify-between items-baseline gap-2"><h3 class="text-[14px] font-bold text-slate-950">${esc(e.role)} — ${esc(e.company)}</h3><span class="text-xs font-medium text-slate-700">${esc(e.period)}</span></div>${renderAtsExperienceLines(e.details)}</div>`).join('')}</div></section>` : ''}
+          ${sec.projects && d.projects.length ? `<section class="mt-5"><h2 class="${h2}">Projects</h2><div class="space-y-3">${d.projects.map(p => `<div><div class="flex flex-wrap justify-between gap-2"><h3 class="text-[13.5px] font-bold">${esc(p.title)}</h3><span class="text-xs text-slate-600 italic">${esc(p.tech)}</span></div><p class="text-[13px] text-slate-700 mt-1">${esc(p.description)}</p></div>`).join('')}</div></section>` : ''}
+          ${sec.skills && d.skills.length ? `<section class="mt-5"><h2 class="${h2}">Skills</h2><p class="text-[13px] text-slate-800 leading-relaxed">${d.skills.map(s => esc(s)).join(', ')}.</p></section>` : ''}
+          ${renderAtsCustomTiles(d, acc, h2)}
+          ${sec.education && d.education.length ? `<section class="mt-5"><h2 class="${h2}">Education</h2><div class="space-y-2">${d.education.map(ed => `<div class="grid grid-cols-12 gap-2 text-[13px] items-baseline"><div class="col-span-3 text-slate-700 font-medium">${esc(ed.period)}</div><div class="col-span-6"><span class="font-bold">${esc(ed.degree)}</span> — ${esc(ed.school)}</div><div class="col-span-3 text-right text-slate-700">${ed.details ? `(${esc(ed.details)})` : ''}</div></div>`).join('')}</div></section>` : ''}
+        </div>
+      </div>`;
+    }
+
+    function templateAtsVariant(d, acc, sec, variant) {
+      const cfg = {
+        'harvard-ats': { wrap: 'bg-white p-7 sm:p-10', header: 'text-center border-b-2 border-slate-900 pb-4 mb-5', name: 'text-3xl font-extrabold uppercase tracking-wider', role: 'text-sm font-semibold text-slate-600 mt-1', h2: 'text-xs font-extrabold uppercase tracking-[0.18em] border-b border-slate-300 pb-1 mb-2.5', skillMode: 'csv' },
+        'corporate-ats': { wrap: 'bg-white p-7 sm:p-10', header: 'border-l-4 pl-4 pb-2 mb-6', hStyle: `border-color:${acc.hex};`, name: 'text-3xl font-extrabold', role: 'text-sm font-semibold mt-0.5', rStyle: `color:${acc.hex};`, h2: 'text-xs font-bold uppercase tracking-widest pb-1.5 mb-2.5 border-b-2', h2Style: `color:${acc.hex};border-color:${acc.soft};`, skillMode: 'pills' },
+        'hr-ats': { wrap: 'bg-white p-7 sm:p-10', header: 'pb-4 mb-5 border-b border-slate-200', name: 'text-3xl font-extrabold', role: 'text-sm font-semibold mt-0.5', rStyle: `color:${acc.hex};`, h2: 'text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded mb-2.5 inline-block', h2Style: `background:${acc.soft};color:${acc.text};`, skillMode: 'grid' },
+        'tech-ats': { wrap: 'bg-white p-7 sm:p-10', header: 'pb-4 mb-5 border-b-2 border-slate-900', name: 'font-mono-code text-2xl sm:text-3xl font-bold', role: 'font-mono-code text-xs sm:text-sm mt-1', rStyle: `color:${acc.hex};`, h2: 'font-mono-code text-xs font-bold uppercase tracking-wider border-b border-slate-300 pb-1 mb-2.5', skillMode: 'mono' },
+        'minimal-ats': { wrap: 'bg-white p-8 sm:p-12', header: 'pb-5 mb-6 border-b border-slate-200', name: 'text-3xl font-light tracking-tight', role: 'text-sm text-slate-500 mt-1', h2: 'text-[11px] font-bold uppercase tracking-[0.22em] text-slate-400 mb-2.5', skillMode: 'csv' },
+        'executive-ats': { wrap: 'bg-white', banner: true, header: 'p-7 sm:p-9 text-white', hStyle: `background:#0f172a;border-bottom:4px solid ${acc.hex};`, name: 'text-3xl font-extrabold text-white', role: 'text-sm text-slate-300 mt-1', h2: 'text-xs font-bold uppercase tracking-widest pb-1.5 mb-2.5 border-b border-slate-300', h2Style: `color:${acc.hex};`, skillMode: 'pills' },
+        'compact-ats': { wrap: 'bg-white p-5 sm:p-7 text-[12.5px]', header: 'border-b border-slate-800 pb-2.5 mb-3.5', name: 'text-2xl font-extrabold', role: 'text-xs font-semibold text-slate-600', h2: 'text-[11px] font-extrabold uppercase tracking-wider bg-slate-100 px-2 py-0.5 mb-2', skillMode: 'csv' },
+        'nordic-ats': { wrap: 'bg-white p-7 sm:p-10', header: 'p-5 rounded-xl bg-slate-50 border border-slate-200 mb-6', name: 'text-3xl font-bold', role: 'text-sm font-semibold mt-1', rStyle: `color:${acc.hex};`, h2: 'text-xs font-bold uppercase tracking-widest text-slate-700 border-b border-slate-200 pb-1.5 mb-2.5', skillMode: 'pills' },
+        'swiss-ats': { wrap: 'bg-white p-7 sm:p-10', header: 'pb-5 mb-6 border-b-4 border-slate-950', name: 'text-4xl font-extrabold tracking-tighter', role: 'text-sm font-bold uppercase tracking-widest mt-1.5', rStyle: `color:${acc.hex};`, h2: 'text-xs font-extrabold uppercase tracking-[0.16em] border-t-2 border-slate-950 pt-1.5 mb-2.5', skillMode: 'grid' }
+      }[variant] || {};
+
+      const skillsHtml = cfg.skillMode === 'pills'
+        ? `<div class="flex flex-wrap gap-1.5">${d.skills.map(s => `<span class="px-2.5 py-0.5 rounded text-xs font-medium border border-slate-200 bg-slate-50">${esc(s)}</span>`).join('')}</div>`
+        : cfg.skillMode === 'mono'
+        ? `<div class="flex flex-wrap gap-1.5">${d.skills.map(s => `<span class="font-mono-code px-2 py-0.5 rounded text-[11px] bg-slate-100 border border-slate-200">${esc(s)}</span>`).join('')}</div>`
+        : cfg.skillMode === 'grid'
+        ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-1 text-[13px] text-slate-700">${d.skills.map(s => `<div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${acc.hex};"></span><span>${esc(s)}</span></div>`).join('')}</div>`
+        : `<p class="text-[13px] text-slate-700 leading-relaxed">${d.skills.map(s => esc(s)).join(' • ')}</p>`;
+
+      const body = `
+        ${sec.summary && d.summary ? `<section class="mt-4"><h2 class="${cfg.h2}" style="${cfg.h2Style || ''}">Professional Summary</h2><p class="text-[13px] text-slate-700 leading-relaxed">${esc(d.summary)}</p></section>` : ''}
+        ${sec.experience && d.experience.length ? `<section class="mt-5"><h2 class="${cfg.h2}" style="${cfg.h2Style || ''}">Work Experience</h2><div class="space-y-4">${d.experience.map(e => `<div><div class="flex flex-wrap justify-between items-baseline gap-2"><h3 class="text-[14px] font-bold text-slate-950">${esc(e.role)} <span class="font-medium text-slate-600">— ${esc(e.company)}</span></h3><span class="text-xs font-semibold text-slate-500">${esc(e.period)}</span></div>${renderAtsExperienceLines(e.details)}</div>`).join('')}</div></section>` : ''}
+        ${sec.skills && d.skills.length ? `<section class="mt-5"><h2 class="${cfg.h2}" style="${cfg.h2Style || ''}">Core Skills</h2>${skillsHtml}</section>` : ''}
+        ${sec.projects && d.projects.length ? `<section class="mt-5"><h2 class="${cfg.h2}" style="${cfg.h2Style || ''}">Projects</h2><div class="space-y-3">${d.projects.map(p => `<div><h3 class="text-[13.5px] font-bold">${esc(p.title)} <span class="text-xs font-normal text-slate-500">${esc(p.tech)}</span></h3><p class="text-[13px] text-slate-700 mt-1">${esc(p.description)}</p></div>`).join('')}</div></section>` : ''}
+        ${renderAtsCustomTiles(d, acc, cfg.h2, cfg.h2Style || '')}
+        ${sec.education && d.education.length ? `<section class="mt-5"><h2 class="${cfg.h2}" style="${cfg.h2Style || ''}">Education</h2><div class="space-y-2">${d.education.map(ed => `<div class="flex flex-wrap justify-between gap-2 text-[13px]"><div><span class="font-bold">${esc(ed.degree)}</span> — ${esc(ed.school)} ${ed.details ? `(${esc(ed.details)})` : ''}</div><span class="text-xs text-slate-500">${esc(ed.period)}</span></div>`).join('')}</div></section>` : ''}
+      `;
+
+      if (cfg.banner) {
+        return `<div class="${cfg.wrap} text-slate-900 min-h-full"><header class="${cfg.header}" style="${cfg.hStyle || ''}"><div class="max-w-3xl mx-auto"><h1 class="${cfg.name}">${esc(d.name)}</h1><p class="${cfg.role}">${esc(d.role)}</p><div class="text-xs text-slate-300 mt-2.5 flex flex-wrap gap-y-1">${atsContactLine(d)}</div></div></header><div class="p-7 sm:p-10 max-w-3xl mx-auto">${body}</div></div>`;
+      }
+      return `<div class="${cfg.wrap} text-slate-900 min-h-full"><div class="max-w-3xl mx-auto"><header class="${cfg.header}" style="${cfg.hStyle || ''}"><h1 class="${cfg.name}">${esc(d.name)}</h1><p class="${cfg.role}" style="${cfg.rStyle || ''}">${esc(d.role)}</p><div class="text-xs text-slate-600 mt-2 flex flex-wrap gap-y-1 ${variant === 'harvard-ats' ? 'justify-center' : ''}">${atsContactLine(d)}</div></header>${body}</div></div>`;
+    }
+
+    function templatePortfolioStyle(d, acc, sec, mode) {
+      const isDark = mode === 'developer';
+      const isEd = mode === 'editorial';
+      const isExec = mode === 'executive';
+      const isVib = mode === 'vibrant';
+
+      if (isExec) {
+        return `
+        <div class="bg-white text-slate-800 min-h-full grid grid-cols-1 md:grid-cols-12">
+          <aside class="md:col-span-4 bg-slate-900 text-slate-100 p-6 sm:p-8 space-y-6">
+            <div class="space-y-3">${renderAvatar('w-20 h-20 text-2xl', 'ring-4 ring-white/10')}<div><h1 class="text-2xl font-bold text-white">${esc(d.name)}</h1><p class="text-sm text-emerald-300 mt-1">${esc(d.role)}</p></div></div>
+            <div class="space-y-1.5 text-xs text-slate-300 border-t border-slate-700 pt-4">${d.location ? `<div>${esc(d.location)}</div>` : ''}${d.email ? `<div>${esc(d.email)}</div>` : ''}${d.phone ? `<div>${esc(d.phone)}</div>` : ''}</div>
+            ${sec.skills && d.skills.length ? `<div class="border-t border-slate-700 pt-4"><h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-2">Skills</h2><div class="flex flex-wrap gap-1.5">${d.skills.map(s => `<span class="px-2 py-0.5 rounded text-[11px] bg-slate-800 text-slate-200">${esc(s)}</span>`).join('')}</div></div>` : ''}
+            ${sec.education && d.education.length ? `<div class="border-t border-slate-700 pt-4 space-y-2.5"><h2 class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Education</h2>${d.education.map(ed => `<div><div class="text-xs font-bold text-white">${esc(ed.degree)}</div><div class="text-[11px] text-slate-300">${esc(ed.school)} • ${esc(ed.period)}</div></div>`).join('')}</div>` : ''}
+          </aside>
+          <div class="md:col-span-8 p-6 sm:p-9 space-y-6">
+            ${sec.summary && d.summary ? `<section><h2 class="text-xs font-bold uppercase tracking-widest pb-1.5 mb-2 border-b-2" style="color:${acc.hex};border-color:${acc.soft};">Executive Summary</h2><p class="text-sm text-slate-600 leading-relaxed">${esc(d.summary)}</p></section>` : ''}
+            ${sec.experience && d.experience.length ? `<section><h2 class="text-xs font-bold uppercase tracking-widest pb-1.5 mb-3 border-b-2" style="color:${acc.hex};border-color:${acc.soft};">Work Experience</h2><div class="space-y-4">${d.experience.map(e => `<div><div class="flex justify-between gap-2"><h3 class="text-base font-bold">${esc(e.role)}</h3><span class="text-xs font-semibold" style="color:${acc.hex};">${esc(e.period)}</span></div><p class="text-xs text-slate-500">${esc(e.company)}</p>${renderAtsExperienceLines(e.details)}</div>`).join('')}</div></section>` : ''}
+            ${renderCustomTilesPortfolio(d, acc, false)}
+          </div>
+        </div>`;
+      }
+
+      const bgWrap = isDark ? 'bg-[#0b1120] text-slate-100' : isEd ? 'bg-[#faf7f2] text-stone-900' : 'bg-slate-50 text-slate-900';
+      const cardCls = isDark ? 'bg-[#111827] border-slate-800 text-slate-200' : isEd ? 'bg-white border-stone-200' : 'bg-white border-slate-200/80 shadow-sm';
+
+      return `
+      <div class="${bgWrap} min-h-full">
+        ${isVib ? `<header class="p-7 sm:p-10 text-white" style="background:linear-gradient(135deg,${acc.hex},#0f172a);"><div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-start sm:items-center gap-5">${renderAvatar('w-20 h-20 text-2xl', 'ring-4 ring-white/25')}<div><h1 class="text-3xl font-extrabold">${esc(d.name)}</h1><p class="text-base text-white/85 mt-1">${esc(d.role)}</p><div class="text-xs text-white/80 mt-2.5 flex flex-wrap gap-y-1">${atsContactLine(d)}</div></div></div></header>` : ''}
+        <div class="max-w-4xl mx-auto p-6 sm:p-9 space-y-6">
+          ${!isVib ? `<header class="rounded-2xl p-6 border ${cardCls} flex flex-col sm:flex-row items-start sm:items-center gap-5">${renderAvatar('w-20 h-20 text-2xl')}<div><h1 class="${isEd ? 'font-editorial text-4xl' : 'text-3xl font-extrabold'}">${esc(d.name)}</h1><p class="text-base font-medium mt-1" style="color:${acc.hex};">${esc(d.role)}</p><div class="text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'} mt-2 flex flex-wrap gap-y-1">${atsContactLine(d)}</div></div></header>` : ''}
+          ${sec.summary && d.summary ? `<section class="rounded-2xl p-6 border ${cardCls}"><h2 class="text-xs font-bold uppercase tracking-widest mb-2" style="color:${acc.hex};">Summary</h2><p class="text-sm ${isDark ? 'text-slate-300' : 'text-slate-600'} leading-relaxed">${esc(d.summary)}</p></section>` : ''}
+          ${sec.skills && d.skills.length ? `<section class="rounded-2xl p-6 border ${cardCls}"><h2 class="text-xs font-bold uppercase tracking-widest mb-3" style="color:${acc.hex};">Core Skills</h2><div class="flex flex-wrap gap-1.5">${d.skills.map(s => `<span class="px-3 py-1 rounded-full text-xs font-semibold" style="background:${isDark ? '#1e293b' : acc.soft};color:${isDark ? '#e2e8f0' : acc.text};">${esc(s)}</span>`).join('')}</div></section>` : ''}
+          ${sec.experience && d.experience.length ? `<section class="rounded-2xl p-6 border ${cardCls}"><h2 class="text-xs font-bold uppercase tracking-widest mb-3" style="color:${acc.hex};">Work Experience</h2><div class="space-y-4">${d.experience.map(e => `<div><div class="flex flex-wrap justify-between gap-2"><h3 class="text-base font-bold">${esc(e.role)} — ${esc(e.company)}</h3><span class="text-xs opacity-70">${esc(e.period)}</span></div><p class="text-sm ${isDark ? 'text-slate-400' : 'text-slate-600'} mt-2 leading-relaxed whitespace-pre-line">${esc(e.details)}</p></div>`).join('')}</div></section>` : ''}
+          ${sec.projects && d.projects.length ? `<section class="rounded-2xl p-6 border ${cardCls}"><h2 class="text-xs font-bold uppercase tracking-widest mb-3" style="color:${acc.hex};">Projects</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-4">${d.projects.map(p => `<div class="p-4 rounded-xl border ${isDark ? 'border-slate-800 bg-slate-900/60' : 'border-slate-200 bg-slate-50'}"><h3 class="font-bold text-sm">${esc(p.title)}</h3><p class="text-xs mt-0.5" style="color:${acc.hex};">${esc(p.tech)}</p><p class="text-xs opacity-80 mt-2">${esc(p.description)}</p></div>`).join('')}</div></section>` : ''}
+          ${sec.education && d.education.length ? `<section class="rounded-2xl p-6 border ${cardCls}"><h2 class="text-xs font-bold uppercase tracking-widest mb-3" style="color:${acc.hex};">Education</h2><div class="space-y-2.5">${d.education.map(ed => `<div class="flex flex-wrap justify-between gap-2 text-sm"><div><strong>${esc(ed.degree)}</strong> — ${esc(ed.school)} ${ed.details ? `(${esc(ed.details)})` : ''}</div><span class="text-xs opacity-70">${esc(ed.period)}</span></div>`).join('')}</div></section>` : ''}
+          ${renderCustomTilesPortfolio(d, acc, isDark)}
+        </div>
+      </div>`;
+    }
+
+    function getPortfolioInnerHtml() {
+      const acc = getAccent(), d = state.data, sec = state.sections;
+      if (state.template === 'latex-ats') return templateLatexAts(d, acc, sec);
+      if (['harvard-ats', 'corporate-ats', 'hr-ats', 'tech-ats', 'minimal-ats', 'executive-ats', 'compact-ats', 'nordic-ats', 'swiss-ats'].includes(state.template)) {
+        return templateAtsVariant(d, acc, sec, state.template);
+      }
+      return templatePortfolioStyle(d, acc, sec, state.template);
+    }
+
+    function buildStandaloneExportHtml() {
+      const spec = PAGE_SIZES[state.printLayout.size] || PAGE_SIZES.A4;
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${esc(state.data.name || 'Resume')} — ATS Resume & Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"><\/script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; margin: 0; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .font-editorial { font-family: 'Playfair Display', Georgia, serif; }
+    @page { size: ${spec.css} ${state.printLayout.orientation}; margin: ${state.printLayout.margin}; }
+    @media print { html, body { zoom: 1 !important; transform: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; } }
+  </style>
+</head>
+<body class="min-h-screen">${getPortfolioInnerHtml()}</body>
+</html>`;
+    }
+
+    // ==================== UI RENDERERS ====================
+    function renderPortfolio() {
+      applyAccentCssVars();
+      document.getElementById('portfolioRenderTarget').innerHTML = getPortfolioInnerHtml();
+    }
+
+    function renderTemplateSwitcher() {
+      const cat = state.templateCat || 'all';
+      const list = cat === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.cat === cat);
+      document.getElementById('templateSwitcher').innerHTML = list.map(t => {
+        const active = state.template === t.id;
+        return `<button type="button" data-tpl="${t.id}" class="tpl-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition ${active ? 'text-white border-transparent shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}" style="${active ? 'background:var(--accent);' : ''}"><i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i><span>${t.name}</span></button>`;
+      }).join('');
+
+      document.querySelectorAll('.tpl-cat-btn').forEach(btn => {
+        const isAct = btn.dataset.tplCat === cat;
+        btn.className = isAct
+          ? 'tpl-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 text-white transition'
+          : 'tpl-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
+
+      const activeObj = TEMPLATES.find(t => t.id === state.template) || TEMPLATES[0];
+      const badge = document.getElementById('atsScoreBadge');
+      if (badge) badge.innerHTML = `<i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ${esc(activeObj.ats)}`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderColorPalette() {
+      document.getElementById('colorPaletteGrid').innerHTML = ACCENT_PRESETS.map(c => `
+        <button type="button" data-color="${c.id}" class="color-btn p-2 rounded-xl border text-xs font-medium flex items-center gap-2 transition ${state.accentId === c.id ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900' : 'border-slate-200 hover:bg-slate-50'}">
+          <span class="w-4 h-4 rounded-full shrink-0" style="background:${c.hex};"></span>
+          <span class="truncate">${c.name}</span>
+        </button>`).join('');
+    }
+
+    function renderSectionToggles() {
+      const labels = { summary: 'About / Summary', skills: 'Core Skills', experience: 'Work Experience', projects: 'Projects', education: 'Education', customTiles: 'Extra Tiles & Features' };
+      document.getElementById('sectionToggles').innerHTML = Object.entries(labels).map(([k, lbl]) => `
+        <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 cursor-pointer hover:bg-slate-50">
+          <span class="text-xs font-medium text-slate-700">${lbl}</span>
+          <input type="checkbox" data-sec="${k}" ${state.sections[k] ? 'checked' : ''} class="sec-toggle w-4 h-4 accent-emerald-600 rounded" />
+        </label>`).join('');
+    }
+
+    function syncEditorFromState() {
+      const d = state.data;
+      document.getElementById('inpName').value = d.name || '';
+      document.getElementById('inpRole').value = d.role || '';
+      document.getElementById('inpEmail').value = d.email || '';
+      document.getElementById('inpPhone').value = d.phone || '';
+      document.getElementById('inpLocation').value = d.location || '';
+      document.getElementById('inpGithub').value = d.github || '';
+      document.getElementById('inpLinkedin').value = d.linkedin || '';
+      document.getElementById('inpSummary').value = d.summary || '';
+      document.getElementById('removePhotoBtn').classList.toggle('hidden', !state.photoDataUrl);
+      renderSkillsEditor();
+      renderExpEditor();
+      renderProjEditor();
+      renderEduEditor();
+      renderCustomTilesEditor();
+    }
+
+    function renderSkillsEditor() {
+      document.getElementById('skillsEditorList').innerHTML = state.data.skills.map((s, idx) => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">
+          ${esc(s)} <button type="button" data-del-skill="${idx}" class="text-slate-400 hover:text-rose-600 font-bold">&times;</button>
+        </span>`).join('');
+    }
+
+    function renderExpEditor() {
+      document.getElementById('expEditorList').innerHTML = state.data.experience.map((e, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex justify-between"><span class="text-[11px] font-bold text-slate-400">Role #${idx + 1}</span><button type="button" data-del-exp="${idx}" class="text-[11px] text-rose-500 hover:underline">Remove</button></div>
+          <input data-exp="${idx}" data-field="role" value="${esc(e.role)}" placeholder="Job Title" class="exp-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input data-exp="${idx}" data-field="company" value="${esc(e.company)}" placeholder="Company" class="exp-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+            <input data-exp="${idx}" data-field="period" value="${esc(e.period)}" placeholder="Period" class="exp-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+          </div>
+          <textarea data-exp="${idx}" data-field="details" rows="3" placeholder="Details..." class="exp-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white resize-y">${esc(e.details)}</textarea>
+        </div>`).join('');
+    }
+
+    function renderProjEditor() {
+      document.getElementById('projEditorList').innerHTML = state.data.projects.map((p, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex justify-between"><span class="text-[11px] font-bold text-slate-400">Project #${idx + 1}</span><button type="button" data-del-proj="${idx}" class="text-[11px] text-rose-500 hover:underline">Remove</button></div>
+          <input data-proj="${idx}" data-field="title" value="${esc(p.title)}" placeholder="Title" class="proj-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+          <input data-proj="${idx}" data-field="tech" value="${esc(p.tech)}" placeholder="Tech Stack" class="proj-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+          <textarea data-proj="${idx}" data-field="description" rows="2" placeholder="Description..." class="proj-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">${esc(p.description)}</textarea>
+        </div>`).join('');
+    }
+
+    function renderEduEditor() {
+      document.getElementById('eduEditorList').innerHTML = state.data.education.map((ed, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex justify-between"><span class="text-[11px] font-bold text-slate-400">Education #${idx + 1}</span><button type="button" data-del-edu="${idx}" class="text-[11px] text-rose-500 hover:underline">Remove</button></div>
+          <input data-edu="${idx}" data-field="degree" value="${esc(ed.degree)}" placeholder="Degree" class="edu-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input data-edu="${idx}" data-field="school" value="${esc(ed.school)}" placeholder="Institution" class="edu-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+            <input data-edu="${idx}" data-field="period" value="${esc(ed.period)}" placeholder="Year" class="edu-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+          </div>
+          <input data-edu="${idx}" data-field="details" value="${esc(ed.details)}" placeholder="CGPA / Grade" class="edu-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+        </div>`).join('');
+    }
+
+    function renderCustomTilesEditor() {
+      const tiles = Array.isArray(state.data.customTiles) ? state.data.customTiles : [];
+      const el = document.getElementById('customTilesEditorList');
+      if (!tiles.length) {
+        el.innerHTML = `<div class="p-3 rounded-xl border border-dashed border-slate-200 text-center text-[11px] text-slate-400">No extra tiles yet. Click "+ Add Tile" above.</div>`;
+        return;
+      }
+      el.innerHTML = tiles.map((t, idx) => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-[11px] font-bold text-emerald-700">Tile #${idx + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-move-tile="${idx}" data-dir="-1" class="px-1.5 py-0.5 rounded border border-slate-200 text-[10px] hover:bg-slate-200">↑</button>
+              <button type="button" data-move-tile="${idx}" data-dir="1" class="px-1.5 py-0.5 rounded border border-slate-200 text-[10px] hover:bg-slate-200">↓</button>
+              <button type="button" data-del-tile="${idx}" class="text-[11px] text-rose-500 hover:underline ml-1">Remove</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input data-tile="${idx}" data-field="title" value="${esc(t.title)}" placeholder="Title" class="tile-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+            <input data-tile="${idx}" data-field="badge" value="${esc(t.badge)}" placeholder="Badge / Stat" class="tile-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white" />
+          </div>
+          <select data-tile="${idx}" data-field="style" class="tile-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white">
+            <option value="card" ${t.style === 'card' ? 'selected' : ''}>Style: Standard Card Tile</option>
+            <option value="stat" ${t.style === 'stat' ? 'selected' : ''}>Style: Highlight Stat / KPI</option>
+            <option value="pills" ${t.style === 'pills' ? 'selected' : ''}>Style: Pill / Tag List</option>
+          </select>
+          <textarea data-tile="${idx}" data-field="content" rows="2" placeholder="Content..." class="tile-inp w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 bg-white resize-y">${esc(t.content)}</textarea>
+        </div>`).join('');
+    }
+
+    // ==================== DRAWER & PRINT HELPERS ====================
+    function openDrawer(tab) {
+      document.getElementById('studioDrawerBackdrop').classList.remove('hidden');
+      switchDrawerTab(tab || 'edit');
+    }
+    function closeDrawer() {
+      document.getElementById('studioDrawerBackdrop').classList.add('hidden');
+    }
+    function switchDrawerTab(tab) {
+      document.querySelectorAll('.stab-btn').forEach(b => {
+        const act = b.dataset.stab === tab;
+        b.className = act
+          ? 'stab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition'
+          : 'stab-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition';
+      });
+      ['upload', 'edit', 'style'].forEach(id => {
+        document.getElementById('stab-' + id).classList.toggle('hidden', id !== tab);
+      });
+    }
+
+    function applyPrintLayoutRules() {
+      const pl = state.printLayout;
+      const spec = PAGE_SIZES[pl.size] || PAGE_SIZES.A4;
+      document.getElementById('dynamicPrintStyle').textContent = `@page { size: ${spec.css} ${pl.orientation}; margin: ${pl.margin}; }`;
+      document.body.classList.toggle('print-compact', Boolean(pl.compact));
+      document.body.classList.toggle('print-eco-ink', Boolean(pl.ecoInk));
+      document.getElementById('activePageSizeBadge').textContent = spec.label;
+    }
+
+    function syncPrintModalUI() {
+      const pl = state.printLayout;
+      const spec = PAGE_SIZES[pl.size] || PAGE_SIZES.A4;
+      document.querySelectorAll('.psize-btn').forEach(btn => {
+        const active = btn.dataset.psize === pl.size;
+        btn.className = `psize-btn p-2.5 rounded-xl border text-left transition ${active ? 'border-emerald-600 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-600' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}`;
+      });
+      document.getElementById('selPrintOrient').value = pl.orientation;
+      document.getElementById('selPrintMargin').value = pl.margin;
+      document.getElementById('chkFitCompact').checked = Boolean(pl.compact);
+      document.getElementById('chkEcoInk').checked = Boolean(pl.ecoInk);
+      const box = document.getElementById('pagePreviewBox');
+      const isLand = pl.orientation === 'landscape';
+      box.style.width = (isLand ? spec.h : spec.w) + 'px';
+      box.style.height = (isLand ? spec.w : spec.h) + 'px';
+      document.getElementById('pagePreviewLabel').textContent = spec.label;
+      document.getElementById('pagePreviewOrient').textContent = isLand ? 'Landscape' : 'Portrait';
+      document.getElementById('pageSpecTitle').textContent = `${spec.label} • ${isLand ? 'Landscape' : 'Portrait'} (${spec.dims})`;
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    function initEventListeners() {
+      // Logo -> Home
+      document.getElementById('brandLogoBtn').addEventListener('click', () => navigateTo('home'));
+      document.getElementById('headerBuildBtn').addEventListener('click', () => navigateTo('resume'));
+      document.getElementById('heroStartBtn').addEventListener('click', () => navigateTo('resume'));
+      document.getElementById('heroUploadBtn').addEventListener('click', () => { navigateTo('resume'); openDrawer('upload'); });
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNavPanel').classList.toggle('hidden'));
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+      });
+
+      // Manual next background mood button (in addition to automatic 35s timer)
+      document.getElementById('nextBgMoodBtn').addEventListener('click', () => {
+        setHeroMood(currentMoodIdx + 1);
+        startBackgroundCycle();
+      });
+
+      // Contact form
+      document.getElementById('contactForm').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('contactSuccessMsg').classList.remove('hidden');
+        e.target.reset();
+        showToast('Message sent successfully!', 'success');
+      });
+
+      // Studio Drawer controls
+      document.getElementById('openUploadDrawerBtn').addEventListener('click', () => openDrawer('upload'));
+      document.getElementById('openEditDrawerBtn').addEventListener('click', () => openDrawer('edit'));
+      document.getElementById('openStyleDrawerBtn').addEventListener('click', () => openDrawer('style'));
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('studioDrawerBackdrop').addEventListener('click', e => {
+        if (e.target.id === 'studioDrawerBackdrop') closeDrawer();
+      });
+      document.querySelectorAll('.stab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchDrawerTab(btn.dataset.stab));
+      });
+
+      // Templates & categories
+      document.getElementById('templateSwitcher').addEventListener('click', e => {
+        const btn = e.target.closest('.tpl-btn');
+        if (!btn) return;
+        state.template = btn.dataset.tpl;
+        saveState();
+        renderTemplateSwitcher();
+        renderPortfolio();
+      });
+      document.querySelectorAll('.tpl-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.templateCat = btn.dataset.tplCat;
+          renderTemplateSwitcher();
+        });
+      });
+
+      // Colors & sections
+      document.getElementById('colorPaletteGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.color-btn');
+        if (!btn) return;
+        state.accentId = btn.dataset.color;
+        saveState();
+        applyAccentCssVars();
+        renderColorPalette();
+        renderTemplateSwitcher();
+        renderPortfolio();
+      });
+      document.getElementById('sectionToggles').addEventListener('change', e => {
+        if (!e.target.classList.contains('sec-toggle')) return;
+        state.sections[e.target.dataset.sec] = e.target.checked;
+        saveState();
+        renderPortfolio();
+      });
+
+      // Upload & Paste
+      const dz = document.getElementById('dropzone');
+      const fi = document.getElementById('resumeFileInput');
+      dz.addEventListener('click', () => fi.click());
+      fi.addEventListener('change', e => { if (e.target.files[0]) { handleFileUpload(e.target.files[0]); fi.value = ''; } });
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dropzone-active'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dropzone-active'));
+      dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dropzone-active'); if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]); });
+
+      document.getElementById('parseTextBtn').addEventListener('click', () => {
+        const txt = document.getElementById('pasteResumeArea').value.trim();
+        if (!txt) return showToast('Please paste resume text first.', 'error');
+        const parsed = parseResumeText(txt);
+        if (!parsed) return showToast('Could not parse text.', 'error');
+        state.data = parsed;
+        saveState();
+        syncEditorFromState();
+        renderPortfolio();
+        showToast('Resume text parsed into all 15 templates!', 'success');
+      });
+      document.getElementById('clearPasteBtn').addEventListener('click', () => { document.getElementById('pasteResumeArea').value = ''; });
+
+      document.getElementById('loadSampleDevBtn').addEventListener('click', () => {
+        state.data = JSON.parse(JSON.stringify(SAMPLE_RESUMES.dev));
+        saveState(); syncEditorFromState(); renderPortfolio();
+        showToast('Loaded Niraj Badgujar resume!', 'success');
+      });
+      document.getElementById('loadSampleDesignBtn').addEventListener('click', () => {
+        state.data = JSON.parse(JSON.stringify(SAMPLE_RESUMES.design));
+        saveState(); syncEditorFromState(); renderPortfolio();
+        showToast('Loaded UI/UX Designer sample!', 'success');
+      });
+
+      // Photo
+      const pi = document.getElementById('photoInput');
+      document.getElementById('uploadPhotoBtn').addEventListener('click', () => pi.click());
+      pi.addEventListener('change', e => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => { state.photoDataUrl = r.result; saveState(); document.getElementById('removePhotoBtn').classList.remove('hidden'); renderPortfolio(); showToast('Photo uploaded!', 'success'); };
+        r.readAsDataURL(f);
+        pi.value = '';
+      });
+      document.getElementById('removePhotoBtn').addEventListener('click', () => {
+        state.photoDataUrl = ''; saveState(); document.getElementById('removePhotoBtn').classList.add('hidden'); renderPortfolio();
+      });
+
+      // Basic info live edit
+      const map = { inpName: 'name', inpRole: 'role', inpEmail: 'email', inpPhone: 'phone', inpLocation: 'location', inpGithub: 'github', inpLinkedin: 'linkedin', inpSummary: 'summary' };
+      Object.entries(map).forEach(([id, key]) => {
+        document.getElementById(id).addEventListener('input', e => { state.data[key] = e.target.value; saveState(); renderPortfolio(); });
+      });
+
+      // Skills
+      const addSk = () => {
+        const inp = document.getElementById('inpNewSkill');
+        if (!inp.value.trim()) return;
+        state.data.skills.push(inp.value.trim()); inp.value = ''; saveState(); renderSkillsEditor(); renderPortfolio();
+      };
+      document.getElementById('addSkillBtn').addEventListener('click', addSk);
+      document.getElementById('inpNewSkill').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addSk(); } });
+      document.getElementById('skillsEditorList').addEventListener('click', e => {
+        const b = e.target.closest('[data-del-skill]'); if (!b) return;
+        state.data.skills.splice(Number(b.dataset.delSkill), 1); saveState(); renderSkillsEditor(); renderPortfolio();
+      });
+
+      // Exp / Proj / Edu
+      document.getElementById('addExpBtn').addEventListener('click', () => { state.data.experience.push({ role: 'New Role', company: 'Company', period: '2025 – Present', details: 'Describe achievements.' }); saveState(); renderExpEditor(); renderPortfolio(); });
+      document.getElementById('expEditorList').addEventListener('input', e => { if (e.target.classList.contains('exp-inp')) { state.data.experience[Number(e.target.dataset.exp)][e.target.dataset.field] = e.target.value; saveState(); renderPortfolio(); } });
+      document.getElementById('expEditorList').addEventListener('click', e => { const b = e.target.closest('[data-del-exp]'); if (b) { state.data.experience.splice(Number(b.dataset.delExp), 1); saveState(); renderExpEditor(); renderPortfolio(); } });
+
+      document.getElementById('addProjBtn').addEventListener('click', () => { state.data.projects.push({ title: 'New Project', tech: 'HTML, CSS, JS', description: 'Project summary.' }); saveState(); renderProjEditor(); renderPortfolio(); });
+      document.getElementById('projEditorList').addEventListener('input', e => { if (e.target.classList.contains('proj-inp')) { state.data.projects[Number(e.target.dataset.proj)][e.target.dataset.field] = e.target.value; saveState(); renderPortfolio(); } });
+      document.getElementById('projEditorList').addEventListener('click', e => { const b = e.target.closest('[data-del-proj]'); if (b) { state.data.projects.splice(Number(b.dataset.delProj), 1); saveState(); renderProjEditor(); renderPortfolio(); } });
+
+      document.getElementById('addEduBtn').addEventListener('click', () => { state.data.education.push({ degree: 'Degree', school: 'Institution', period: '2022', details: '' }); saveState(); renderEduEditor(); renderPortfolio(); });
+      document.getElementById('eduEditorList').addEventListener('input', e => { if (e.target.classList.contains('edu-inp')) { state.data.education[Number(e.target.dataset.edu)][e.target.dataset.field] = e.target.value; saveState(); renderPortfolio(); } });
+      document.getElementById('eduEditorList').addEventListener('click', e => { const b = e.target.closest('[data-del-edu]'); if (b) { state.data.education.splice(Number(b.dataset.delEdu), 1); saveState(); renderEduEditor(); renderPortfolio(); } });
+
+      // Extra Tiles
+      const presets = {
+        cert: { title: 'Certifications', badge: 'Verified', style: 'card', content: 'Add your certification details.' },
+        stat: { title: 'Key Impact', badge: '99%+', style: 'stat', content: 'Highlight measurable results.' },
+        lang: { title: 'Languages', badge: 'Fluency', style: 'pills', content: 'English, Marathi, Hindi' },
+        award: { title: 'Awards & Honors', badge: '2025', style: 'card', content: 'Recognition or award title.' }
+      };
+      const addTile = p => {
+        state.data.customTiles.push(p ? { ...p } : { title: 'Custom Feature', badge: 'Highlight', style: 'card', content: 'Custom tile details.' });
+        state.sections.customTiles = true; saveState(); renderSectionToggles(); renderCustomTilesEditor(); renderPortfolio();
+        showToast('Extra tile added!', 'success');
+      };
+      document.getElementById('addTileBtn').addEventListener('click', () => addTile(null));
+      document.querySelectorAll('.quick-tile-btn').forEach(b => b.addEventListener('click', () => addTile(presets[b.dataset.quickTile])));
+      const tl = document.getElementById('customTilesEditorList');
+      const updTile = e => { if (e.target.classList.contains('tile-inp')) { state.data.customTiles[Number(e.target.dataset.tile)][e.target.dataset.field] = e.target.value; saveState(); renderPortfolio(); } };
+      tl.addEventListener('input', updTile);
+      tl.addEventListener('change', updTile);
+      tl.addEventListener('click', e => {
+        const d = e.target.closest('[data-del-tile]');
+        if (d) { state.data.customTiles.splice(Number(d.dataset.delTile), 1); saveState(); renderCustomTilesEditor(); renderPortfolio(); return; }
+        const m = e.target.closest('[data-move-tile]');
+        if (m) {
+          const i = Number(m.dataset.moveTile), n = i + Number(m.dataset.dir);
+          if (n >= 0 && n < state.data.customTiles.length) {
+            [state.data.customTiles[i], state.data.customTiles[n]] = [state.data.customTiles[n], state.data.customTiles[i]];
+            saveState(); renderCustomTilesEditor(); renderPortfolio();
+          }
+        }
+      });
+
+      // Exports & Copy
+      document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+        const blob = new Blob([buildStandaloneExportHtml()], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = `${(state.data.name || 'resume').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${state.template}.html`;
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('Downloaded standalone HTML!', 'success');
+      });
+      document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
+        const html = buildStandaloneExportHtml();
+        try { await navigator.clipboard.writeText(html); } catch { const t = document.createElement('textarea'); t.value = html; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+        showToast('HTML copied to clipboard!', 'success');
+      });
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'resume-data.json';
+        document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        showToast('Exported resume-data.json!', 'success');
+      });
+
+      // Print & Page Layout Modal
+      const pm = document.getElementById('printLayoutModal');
+      document.getElementById('printBtn').addEventListener('click', () => { syncPrintModalUI(); pm.classList.remove('hidden'); if (window.lucide) window.lucide.createIcons(); });
+      document.getElementById('closePrintModalBtn').addEventListener('click', () => pm.classList.add('hidden'));
+      pm.addEventListener('click', e => { if (e.target === pm) pm.classList.add('hidden'); });
+      document.getElementById('pageSizeOptions').addEventListener('click', e => { const b = e.target.closest('.psize-btn'); if (b) { state.printLayout.size = b.dataset.psize; applyPrintLayoutRules(); syncPrintModalUI(); } });
+      document.getElementById('selPrintOrient').addEventListener('change', e => { state.printLayout.orientation = e.target.value; applyPrintLayoutRules(); syncPrintModalUI(); });
+      document.getElementById('selPrintMargin').addEventListener('change', e => { state.printLayout.margin = e.target.value; applyPrintLayoutRules(); syncPrintModalUI(); });
+      document.getElementById('chkFitCompact').addEventListener('change', e => { state.printLayout.compact = e.target.checked; applyPrintLayoutRules(); });
+      document.getElementById('chkEcoInk').addEventListener('change', e => { state.printLayout.ecoInk = e.target.checked; applyPrintLayoutRules(); });
+      document.getElementById('saveLayoutOnlyBtn').addEventListener('click', () => { saveState(); applyPrintLayoutRules(); pm.classList.add('hidden'); showToast(`Saved ${state.printLayout.size} layout!`, 'success'); });
+
+      // Synchronous vector Print / Save PDF
+      document.getElementById('confirmPrintBtn').addEventListener('click', () => {
+        saveState(); applyPrintLayoutRules(); pm.classList.add('hidden'); window.print();
+      });
+
+      // Direct Download PDF
+      document.getElementById('downloadPdfDirectBtn').addEventListener('click', async () => {
+        saveState(); applyPrintLayoutRules();
+        const pl = state.printLayout;
+        const fMap = { A4: 'a4', Legal: 'legal', Letter: 'letter', A5: 'a5', Tabloid: [11, 17] };
+        const isIn = ['Legal', 'Letter', 'Tabloid'].includes(pl.size);
+        const mNum = parseInt(pl.margin, 10) || 0;
+        const mVal = isIn ? Number((mNum / 25.4).toFixed(2)) : mNum;
+        const safe = (state.data.name || 'resume').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        if (!window.html2pdf) { pm.classList.add('hidden'); window.print(); return; }
+        const btn = document.getElementById('downloadPdfDirectBtn');
+        const orig = btn.innerHTML; btn.disabled = true; btn.textContent = 'Generating...';
+        try {
+          await window.html2pdf().set({
+            margin: mVal,
+            filename: `${safe}-${state.template}-${pl.size.toLowerCase()}.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: isIn ? 'in' : 'mm', format: fMap[pl.size] || 'a4', orientation: pl.orientation || 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+          }).from(document.getElementById('portfolioRenderTarget')).save();
+          pm.classList.add('hidden');
+          showToast(`Downloaded ${pl.size} PDF!`, 'success');
+        } catch {
+          pm.classList.add('hidden'); window.print();
+        } finally {
+          btn.disabled = false; btn.innerHTML = orig; if (window.lucide) window.lucide.createIcons();
+        }
+      });
+    }
+
+    // ==================== BOOTSTRAP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      applyAccentCssVars();
+      applyPrintLayoutRules();
+      renderTemplateSwitcher();
+      renderColorPalette();
+      renderSectionToggles();
+      syncEditorFromState();
+      renderPortfolio();
+      initEventListeners();
+      navigateTo('home');
+      startBackgroundCycle();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
